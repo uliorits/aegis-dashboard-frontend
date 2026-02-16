@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-image: radial-gradient(circle at 15% -10%, rgba(62, 224, 144, 0.18), transparent 32%),
+    radial-gradient(circle at 80% 0%, rgba(43, 162, 255, 0.12), transparent 30%),
+    linear-gradient(180deg, #071411 0%, #050f0d 100%);
+  color: #dbffe8;
+  font-family: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1f473e #0b1a16;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #0b1a16;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: #1f473e;
+  border-radius: 9999px;
+  border: 2px solid #0b1a16;
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-aegis-border/70 bg-aegis-panel/90 shadow-card backdrop-blur;
+  }
+
+  .card-soft {
+    @apply rounded-xl border border-aegis-border/60 bg-aegis-panelSoft/80 shadow-subtle;
+  }
+
+  .input-base {
+    @apply w-full rounded-lg border border-aegis-border bg-black/25 px-3 py-2 text-sm text-aegis-text placeholder:text-aegis-muted/60 focus:border-aegis-glow focus:outline-none;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-3 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn border border-aegis-glow/60 bg-aegis-glow/15 text-aegis-text hover:bg-aegis-glow/25;
+  }
+
+  .btn-subtle {
+    @apply btn border border-aegis-border bg-black/20 text-aegis-text hover:bg-black/40;
+  }
+
+  .table-head {
+    @apply bg-aegis-panelSoft/60 text-left text-xs font-semibold uppercase tracking-wide text-aegis-muted;
+  }
+
+  .table-cell {
+    @apply border-t border-aegis-border/50 px-3 py-3 text-sm align-top;
+  }
+}
